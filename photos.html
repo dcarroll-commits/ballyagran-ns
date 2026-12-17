@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photos | Ballyagran National School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .album-card {
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .album-card.active {
+      border-color: #d97706;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+    }
+    .album-count {
+      display: block;
+      font-size: 0.8rem;
+      color: #78716c;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+    .album-panel {
+      display: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px solid #e7e5e4;
+    }
+    .album-panel.open {
+      display: block;
+    }
+    .album-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .album-panel-header h3 {
+      margin: 0;
+    }
+    .album-close-btn {
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-radius: 4px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #44403c;
+    }
+    .album-close-btn:hover {
+      background: #e7e5e4;
+    }
+    .album-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .album-photo-grid img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: zoom-in;
+      border: 1px solid #e7e5e4;
+      transition: transform 0.15s ease;
+    }
+    .album-photo-grid img:hover {
+      transform: scale(1.02);
+    }
+    /* Lightbox popup for full-size viewing */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox-overlay.open {
+      display: flex;
+    }
+    .lightbox-overlay img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 6px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      color: #fff;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP CONTACT BAR -->
+  <div class="top-nav-bar">
+    <div class="container">
+      <div class="top-brand-name">Ballyagran <span>National School</span></div>
+      <div class="contact-details">
+        <a href="tel:06382015">📞 063 82015</a>
+        <a href="contact-us.html">✉️ Message Us</a>
+        <a href="mailto:info@ballyagrannationalschool.com?subject=Website%20Inquiry">📧 info@ballyagrannationalschool.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9be/5a009e70be03e300015f0c1d_ballygran-ns-logo.webp" alt="Ballyagran National School Crest" />
+        <span class="nav-logo-mobile-title">Ballyagran N.S.</span>
+      </a>
+
+      <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('open')">☰ Menu</button>
+
+      <ul class="nav-menu" id="mainNav">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+
+        <li class="nav-item">
+          <a href="mission-statement.html" class="nav-link">About ▾</a>
+          <ul class="dropdown-list">
+            <li><a href="mission-statement.html#history">School History</a></li>
+            <li><a href="mission-statement.html">Mission Statement</a></li>
+            <li><a href="mission-statement.html#staff">Our Staff</a></li>
+            <li><a href="mission-statement.html#bom">Board of Management</a></li>
+            <li><a href="mission-statement.html#pa">Parents' Association</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="enrolment.html" class="nav-link">Info ▾</a>
+          <ul class="dropdown-list">
+            <li><a href="enrolment.html#booklists">Booklists</a></li>
+            <li><a href="enrolment.html#calendar">Calendar</a></li>
+            <li><a href="enrolment.html">Admissions</a></li>
+            <li><a href="enrolment.html#attendance">Punctuality &amp; Attendance</a></li>
+            <li><a href="enrolment.html#homework">Homework</a></li>
+            <li><a href="enrolment.html#uniform">School Uniform</a></li>
+            <li><a href="school-policies.html">School Policies</a></li>
+            <li><a href="enrolment.html#links">Useful Links</a></li>
+            <li><a href="contact-us.html#location">Location</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="activities.html" class="nav-link">Activities ▾</a>
+          <ul class="dropdown-list">
+            <li><a href="activities.html#digital-school">Digital School of Distinction</a></li>
+            <li><a href="activities.html#sport">Sport</a></li>
+            <li><a href="activities.html#dance">Dance</a></li>
+            <li><a href="activities.html#drama">Drama</a></li>
+            <li><a href="activities.html#music">Music</a></li>
+            <li><a href="activities.html#green-flag">Green Flag</a></li>
+            <li><a href="activities.html#down-syndrome-day">World Down Syndrome Day</a></li>
+            <li><a href="activities.html#world-autism-day">World Autism Awareness Day</a></li>
+            <li><a href="activities.html#st-gobnaits">St. Gobnaits</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a href="photos.html" class="nav-link active">Photos</a></li>
+
+        <li class="nav-item">
+          <a href="class-journals.html" class="nav-link">Class Journals ▾</a>
+          <ul class="dropdown-list">
+            <li><a href="class-journals.html#mol-an-oige">Mol an Óige</a></li>
+            <li><a href="class-journals.html#an-cuan">An Cuan</a></li>
+            <li><a href="class-journals.html#junior-senior-infants">Junior &amp; Senior Infants</a></li>
+            <li><a href="class-journals.html#1st-2nd-class">1st &amp; 2nd Class</a></li>
+            <li><a href="class-journals.html#3rd-4th-class">3rd &amp; 4th Class</a></li>
+            <li><a href="class-journals.html#5th-6th-class">5th &amp; 6th Class</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a href="events-news.html#events" class="nav-link">Events</a></li>
+        <li class="nav-item"><a href="events-news.html#news" class="nav-link">News</a></li>
+        <li class="nav-item"><a href="contact-us.html" class="nav-link">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="page-banner-inner">
+        <h1>School Photos</h1>
+        <p>Highlights &amp; Memories from Ballyagran National School</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="card-box">
+        <h2 class="section-heading">Photo Gallery</h2>
+        <p>Click any album below to view its photos. Click any photo to enlarge it.</p>
+
+        <!-- ALBUM COVER CARDS -->
+        <div class="quick-links-grid" style="margin-bottom:0;">
+          <button type="button" class="quick-card album-card" data-album="our-school" style="padding:12px;">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/5e1863b0d3815c3a7e9d9520_AFTER%201.JPG" alt="Ballyagran NS Building" style="width:100%; height:160px; object-fit:cover; border-radius:4px;" />
+            <span>Our School</span>
+            <span class="album-count">Click to open album</span>
+          </button>
+
+          <button type="button" class="quick-card album-card" data-album="engineers-week" style="padding:12px;">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/69734f18b132b960c20fa3ae_Engineers%20Week%202026.jpeg" alt="Engineers Week" style="width:100%; height:160px; object-fit:cover; border-radius:4px;" />
+            <span>Engineers Week</span>
+            <span class="album-count">Click to open album</span>
+          </button>
+
+          <button type="button" class="quick-card album-card" data-album="green-schools" style="padding:12px;">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/641d9382382caf931379343b_Green1.webp" alt="Green Schools" style="width:100%; height:160px; object-fit:cover; border-radius:4px;" />
+            <span>Green Schools</span>
+            <span class="album-count">Click to open album</span>
+          </button>
+
+          <button type="button" class="quick-card album-card" data-album="down-syndrome-day" style="padding:12px;">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/69734fa45acaadf4ab564866_World%20Down%20Syndrome%20Day%202026.PNG" alt="World Down Syndrome Day" style="width:100%; height:160px; object-fit:cover; border-radius:4px;" />
+            <span>World Down Syndrome Day</span>
+            <span class="album-count">Click to open album</span>
+          </button>
+        </div>
+
+        <!-- EXPANDABLE ALBUM PANELS (Add more <img> lines anytime!) -->
+        <div class="album-panel" id="album-our-school">
+          <div class="album-panel-header">
+            <h3 class="section-heading" style="margin-bottom:0;">Our School</h3>
+            <button type="button" class="album-close-btn">Close ✕</button>
+          </div>
+          <div class="album-photo-grid">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/5e1863b0d3815c3a7e9d9520_AFTER%201.JPG" alt="Ballyagran NS Building" />
+          </div>
+        </div>
+
+        <div class="album-panel" id="album-engineers-week">
+          <div class="album-panel-header">
+            <h3 class="section-heading" style="margin-bottom:0;">Engineers Week 2026</h3>
+            <button type="button" class="album-close-btn">Close ✕</button>
+          </div>
+          <div class="album-photo-grid">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/69734f18b132b960c20fa3ae_Engineers%20Week%202026.jpeg" alt="Engineers Week 2026" />
+          </div>
+        </div>
+
+        <div class="album-panel" id="album-green-schools">
+          <div class="album-panel-header">
+            <h3 class="section-heading" style="margin-bottom:0;">Green Schools</h3>
+            <button type="button" class="album-close-btn">Close ✕</button>
+          </div>
+          <div class="album-photo-grid">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/641d9382382caf931379343b_Green1.webp" alt="Green Schools" />
+            <img src="images/green-schools.png" alt="Green-Schools An Taisce" />
+          </div>
+        </div>
+
+        <div class="album-panel" id="album-down-syndrome-day">
+          <div class="album-panel-header">
+            <h3 class="section-heading" style="margin-bottom:0;">World Down Syndrome Day</h3>
+            <button type="button" class="album-close-btn">Close ✕</button>
+          </div>
+          <div class="album-photo-grid">
+            <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9c2/69734fa45acaadf4ab564866_World%20Down%20Syndrome%20Day%202026.PNG" alt="World Down Syndrome Day 2026" />
+            <img src="images/world-down-syndrome-day.png" alt="World Down Syndrome Day - March 21" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FULL-SIZE LIGHTBOX POPUP -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-label="Full size photo">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>Ballyagran National School</h3>
+        <img src="https://cdn.prod.website-files.com/58519d59bf5820f51c04c9be/5a009e70be03e300015f0c1d_ballygran-ns-logo.webp" alt="Ballyagran National School Crest" class="footer-crest" />
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <a href="contact-us.html#location" class="footer-link">📍 Ballyagran, Kilmallock, Co. Limerick</a>
+        <a href="tel:06382015" class="footer-link">📞 063 82015</a>
+        <a href="mailto:info@ballyagrannationalschool.com?subject=Website%20Inquiry" class="footer-link">✉️ info@ballyagrannationalschool.com</a>
+        <a href="contact-us.html" class="footer-link">💬 Message Us</a>
+        <a href="index.html" class="footer-link">🌐 www.ballyagrannationalschool.com</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Useful Links</h3>
+        <a href="enrolment.html#booklists" class="footer-link">Booklists</a>
+        <a href="enrolment.html#calendar" class="footer-link">Calendar</a>
+        <a href="enrolment.html" class="footer-link">Admission Application Form</a>
+        <a href="school-policies.html" class="footer-link">School Policies</a>
+        <a href="activities.html" class="footer-link">Activities</a>
+        <a href="class-journals.html" class="footer-link">Class Journals</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>News</h3>
+        <a href="events-news.html#news" class="footer-link">– Active Schools Week 2026</a>
+        <a href="events-news.html#news" class="footer-link">– Road Safety Petition</a>
+        <a href="events-news.html#news" class="footer-link">– Maths Week 2022</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        &copy; Ballyagran National School 2026 | All rights reserved | <a href="school-policies.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Website Assistant Bot -->
+  <script src="assistant.js"></script>
+
+  <script>
+    const albumCards = document.querySelectorAll('.album-card');
+    const albumPanels = document.querySelectorAll('.album-panel');
+    const closeBtns = document.querySelectorAll('.album-close-btn');
+    const lightbox = document.getElementById('lightboxOverlay');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function closeAllAlbums() {
+      albumCards.forEach(c => c.classList.remove('active'));
+      albumPanels.forEach(p => p.classList.remove('open'));
+    }
+
+    albumCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const targetId = 'album-' + card.getAttribute('data-album');
+        const targetPanel = document.getElementById(targetId);
+        const isAlreadyOpen = targetPanel.classList.contains('open');
+
+        closeAllAlbums();
+
+        if (!isAlreadyOpen) {
+          card.classList.add('active');
+          targetPanel.classList.add('open');
+          targetPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+
+    closeBtns.forEach(btn => {
+      btn.addEventListener('click', closeAllAlbums);
+    });
+
+    document.querySelectorAll('.album-photo-grid img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>
