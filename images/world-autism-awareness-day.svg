@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-labelledby="t">
+  <title id="t">World Autism Awareness Day – 2nd April</title>
+  <defs>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e53935"/>
+      <stop offset="0.2" stop-color="#fb8c00"/>
+      <stop offset="0.4" stop-color="#fdd835"/>
+      <stop offset="0.6" stop-color="#43a047"/>
+      <stop offset="0.8" stop-color="#1e88e5"/>
+      <stop offset="1" stop-color="#8e24aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="300" fill="#ffffff"/>
+  <path d="M260 105 C 225 60, 150 60, 150 105 C 150 150, 225 150, 260 105 C 295 60, 370 60, 370 105 C 370 150, 295 150, 260 105 Z"
+        fill="none" stroke="url(#rainbow)" stroke-width="22" stroke-linejoin="round"/>
+  <text x="260" y="208" text-anchor="middle" font-family="'Open Sans', Arial, sans-serif" font-size="30" font-weight="700" fill="#111111">World Autism Awareness Day</text>
+  <text x="260" y="250" text-anchor="middle" font-family="'Open Sans', Arial, sans-serif" font-size="24" font-weight="600" fill="#b45309">2nd April</text>
+</svg>
