@@ -301,6 +301,11 @@ img { max-width: 100%; display: block; }
 }
 
 .card-box p, .card-box ul { margin-bottom: 15px; }
+
+/* Compact notice cards stacked in the home page sidebar (An Cuan, Afterschool) */
+.notice-card { padding: 6px 30px 16px; margin-bottom: 9px; }
+.notice-card:last-child { margin-bottom: 0; }
+.notice-card .section-heading { margin-bottom: 6px; }
 .card-box ul { padding-left: 22px; }
 .card-box li { margin-bottom: 8px; }
 
