@@ -1145,3 +1145,29 @@ img { max-width: 100%; display: block; }
   object-fit: cover;
   padding: 0;
 }
+
+/* Highlighted heading & button variants */
+.section-heading-highlight {
+  color: var(--black-deep);
+  background-color: var(--amber-border);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.btn-compact { padding-top: 8.5px; padding-bottom: 8.5px; }
+.btn-tall { padding-top: 11.5px; padding-bottom: 11.5px; }
+
+.btn.btn-highlight,
+.callout-box a.btn-highlight {
+  color: var(--black-deep);
+  background-color: var(--amber-border);
+}
+.btn.btn-highlight:hover,
+.callout-box a.btn-highlight:hover { background-color: var(--primary-amber); color: var(--white); }
+
+/* Keep in-page anchor targets clear of the sticky header */
+[id] { scroll-margin-top: 96px; }
