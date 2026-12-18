@@ -6,7 +6,7 @@
   const KNOWLEDGE_BASE = [
     {
       keywords: ["hours", "time", "open", "start", "finish", "home time", "bell", "morning", "collection"],
-      answer: "<strong>School Hours:</strong><br>• School opens at <strong>9:10 AM</strong> (classes begin at <strong>9:20 AM</strong>).<br>• Junior &amp; Senior Infants finish at <strong>2:00 PM</strong>.<br>• 1st to 6th Class finish at <strong>3:00 PM</strong>.<br><br>See <a href='enrolment.html#attendance'>Punctuality &amp; Attendance</a> for more."
+      answer: "<strong>School Hours:</strong><br>• School opens at <strong>9:00 AM</strong> (classes begin at <strong>9:10 AM</strong>).<br>• Junior &amp; Senior Infants finish at <strong>1:50 PM</strong>.<br>• 1st to 6th Class finish at <strong>2:50 PM</strong>.<br><br>See <a href='enrolment.html#attendance'>Punctuality &amp; Attendance</a> for more."
     },
     {
       keywords: ["enrol", "enrolment", "admission", "apply", "application", "register", "junior infants", "place"],
