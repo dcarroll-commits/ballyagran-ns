@@ -537,7 +537,7 @@ img { max-width: 100%; display: block; }
 .bns-chat-launcher {
   position: fixed;
   bottom: 22px;
-  right: 22px;
+  left: 22px;
   z-index: 9998;
   background-color: var(--black-main);
   color: var(--white);
@@ -571,7 +571,7 @@ img { max-width: 100%; display: block; }
 .bns-chat-window {
   position: fixed;
   bottom: 84px;
-  right: 22px;
+  left: 22px;
   width: 365px;
   max-width: calc(100vw - 32px);
   height: 500px;

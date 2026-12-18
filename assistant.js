@@ -42,7 +42,7 @@
     },
     {
       keywords: ["staff", "principal", "teacher", "history", "mission", "board", "parents association"],
-      answer: "<strong>About Our School:</strong><br>Scoil Béal Átha Grean opened in July 1974 and currently has 105 students, 10 teachers, and 7 Special Needs Assistants. Read more on our <a href='mission-statement.html'>About &amp; Mission Statement Page</a>."
+      answer: "<strong>About Our School:</strong><br>Scoil Béal Átha Grean opened in July 1974 and currently has 108 students, 10 teachers, and 7 Special Needs Assistants. Read more on our <a href='mission-statement.html'>About &amp; Mission Statement Page</a>."
     }
   ];
 
