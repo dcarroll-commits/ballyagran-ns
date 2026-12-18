@@ -1151,6 +1151,32 @@ img { max-width: 100%; display: block; }
   padding: 0;
 }
 
+/* Row of white line-art icons (Dance, Drama & Music) on an amber panel */
+.activity-icon-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  margin: 0 0 14px;
+  padding: 22px 16px;
+  border-radius: 6px;
+  background-color: var(--primary-amber);
+}
+
+.activity-icon-strip img {
+  height: 110px;
+  width: auto;
+  max-width: 28%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .activity-icon-strip img {
+    height: 80px;
+  }
+}
+
 /* Highlighted heading & button variants */
 .section-heading-highlight {
   color: var(--black-deep);
