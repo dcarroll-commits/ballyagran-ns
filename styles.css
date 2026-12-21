@@ -938,15 +938,24 @@ img { max-width: 100%; display: block; }
   height: 26px;
 }
 
-/* Compact 3 stat cards at bottom */
+/* Compact 5 stat cards at bottom */
 .stats-section {
   padding: 26px 0;
 }
 
 .stats-grid {
-  max-width: 780px;
+  max-width: 685px;
   margin: 0 auto;
-  gap: 18px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 .stat-card {
