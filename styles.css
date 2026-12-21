@@ -536,6 +536,13 @@ img { max-width: 100%; display: block; }
   color: #9ca3af;
 }
 
+.footer-bottom a.staff-login-link {
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+.footer-bottom a.staff-login-link:hover { color: var(--amber-border); }
+
 /* ==========================================================================
    SCHOOL WEBSITE ASSISTANT BOT WIDGET (Amber & Black Theme)
    ========================================================================== */

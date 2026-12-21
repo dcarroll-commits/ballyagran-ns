@@ -1,0 +1,5 @@
+# Staff Login link in the site footer.
+# Sends staff to the Netlify project page for editing the website.
+# Netlify asks them to log in first (if needed), then opens this page.
+# To change where the link goes, edit the address below.
+/staff  https://app.netlify.com/projects/ballyagran-ns  302
