@@ -72,8 +72,9 @@ img { max-width: 100%; display: block; }
 
 .nav-inner {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;   /* crest + menu sit together as one centred group */
   align-items: center;
+  gap: 30px;                 /* keeps Home close to the crest */
   padding: 10px 0;
 }
 
@@ -100,14 +101,14 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   list-style: none;
-  gap: 1px;
+  gap: 12px;
 }
 
 .nav-item { position: relative; }
 
 .nav-link {
   display: block;
-  padding: 9px 11px;
+  padding: 9px 13px;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
@@ -763,6 +764,8 @@ img { max-width: 100%; display: block; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
   .mobile-menu-btn { display: block; }
   .nav-logo-mobile-title { display: block; }
+
+  .nav-inner { justify-content: space-between; }
 
   .nav-menu {
     display: none;
